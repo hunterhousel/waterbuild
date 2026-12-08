@@ -84,6 +84,7 @@ for city in ("lehi", "park_city"):
             "city": city, "source_id": f"{city}-{n+1:03d}", "kind": kind(p["TYPE"] for p in ps),
             "n_points": len(ps), "n_rights": len({p["WRNUM"] for p in ps}),
             "rights": sorted({p["WRNUM"] for p in ps}),
+            "pod_objectids": sorted(p["OBJECTID"] for p in ps),
             "types": dict(Counter(p["TYPE"] for p in ps)),
             # CFS and ACFT belong to the water right and repeat on each of its points,
             # so take one value per right, never a sum over points.

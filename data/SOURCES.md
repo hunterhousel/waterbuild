@@ -43,3 +43,8 @@ Every endpoint below was reached and queried on the date shown. Nothing here is 
 - Pulled: 2026-12-08. Script: `data/scripts/pull_sdwis.py`. Output: `data/sdwis/wsf_*.json`, `data/sdwis/sources.csv`.
 - License: US EPA, public domain. SDWIS federal data is reported by the state and can lag it.
 - The WATER_SYSTEM table was read once to confirm the system name; not saved, since it carries staff contact details.
+
+### Utah Well Logs (Well ID lookup)
+- Endpoint: https://services.arcgis.com/ZzrwjTRez6FJiOq4/arcgis/rest/services/Utah_Well_Logs/FeatureServer/0
+- Queried 2026-12-08 to confirm owner and legal location for Well IDs (WIN) 2455, 25599 and 2002. Fields: WIN, WRCHEX, Owner, Location, Log_Type. No well names. Not saved.
+- Checked and not usable for matching: the Water Rights printout page (waterrights.utah.gov/asp_apps/wrprint) loads its data through internal page scripts; not scraped.
