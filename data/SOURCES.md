@@ -1,0 +1,31 @@
+# Data sources
+
+Every endpoint below was reached and queried on the date shown. Nothing here is guessed.
+
+## Water layer
+
+### Culinary Water Service Areas
+- Endpoint: https://services.arcgis.com/ZzrwjTRez6FJiOq4/arcgis/rest/services/CulinaryWaterServiceAreas/FeatureServer/0
+- ArcGIS Online item: dc62a286013f447e88fc45480077c944 (catalog page: https://gis.utah.gov/products/sgid/utilities/retail-culinary-water/)
+- Steward: Utah Division of Water Resources, distributed through UGRC (SGID).
+- Pulled: 2026-12-08. Script: `data/scripts/pull_service_areas.py`. Output: `public/data/water/service_areas.geojson`.
+- Records used: FID 221 (Lehi City, UTAH25015), FID 236 (Park City Water System, UTAH22011).
+- License: CC BY-SA. The item says the boundaries are not legal descriptions, are a work in progress, and must be cited with source and date.
+
+### Utah Points of Diversion (water rights)
+- Endpoint: https://services.arcgis.com/ZzrwjTRez6FJiOq4/arcgis/rest/services/Utah_Points_of_Diversion/FeatureServer/0
+- ArcGIS Online item: 7bf556ebe3bc4362ab07d8945332c940 (Utah DNR organization, which also hosts other Division of Water Rights layers).
+- Pulled: 2026-12-08. Script: `data/scripts/pull_water_rights.py`. Output: `public/data/water/water_rights_pods.geojson`.
+- Filter: exact OWNER match against the lists in `data/scripts/cities.py`.
+- License: none stated on the item. Treat as public state record; confirm terms with the Division of Water Rights before launch.
+- Field codes (USES letters, STATUS values) are not yet checked against a Division of Water Rights codebook.
+
+### NHDPlus V2 flowlines and basins, via USGS NLDI
+- Endpoint pattern: https://api.water.usgs.gov/nldi/linked-data/nwissite/{gauge}/navigation/UT/flowlines?distance=9999 and .../{gauge}/basin
+- Anchors: USGS-10163000 (Provo River at Provo, comid 10376596) and USGS-10141000 (Weber River near Plain City, comid 10273232).
+- Pulled: 2026-12-08. Script: `data/scripts/pull_flowlines.py`. Outputs: `public/data/water/flowlines_{provo,weber}.geojson`, `basin_{provo,weber}.geojson`.
+- License: USGS, public domain.
+
+### HUC8 boundaries (used for checking only, not saved)
+- Endpoint: https://hydro.nationalmap.gov/arcgis/rest/services/wbd/MapServer/4
+- Used 2026-12-08 to compare NLDI basin areas against HUC8 areas.

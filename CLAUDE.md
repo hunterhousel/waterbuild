@@ -72,6 +72,7 @@ Reference: headwatts.rmcentush.com (the US power version that inspired this).
 
 _Update this section at the end of every session._
 
+- 2026-12-08 (session 2): Water data pipeline done for Lehi and Park City. Scripts in `data/scripts` (stdlib Python, run from that folder), output in `public/data/water`, sources in `data/SOURCES.md`, draft `METHODS.md`. Counts: Lehi 1,225 points of diversion (398 rights), Park City 270 (56 rights); 569 Provo and 1,762 Weber flowlines. Network: the cloud environment "waterbuild" allows the ArcGIS, Utah Water Rights and USGS hosts. Next step: filter points of diversion to active culinary sources (drop abandoned, withdrawn, lapsed; check USES codes against a Water Rights codebook) and verify each city's source list against its latest CCR. Still no frontend.
 - 2026-12-08: Project defined. Prototype exists (`prototype/upstream.html`). Next step: water layer data pipeline for Lehi City and Park City only (water rights owned by each, service area polygons, NHD flowlines for the Provo and Weber basins). Show counts and samples before any frontend work.
 
 ## Ideas parking lot
