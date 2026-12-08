@@ -29,3 +29,11 @@ Every endpoint below was reached and queried on the date shown. Nothing here is 
 ### HUC8 boundaries (used for checking only, not saved)
 - Endpoint: https://hydro.nationalmap.gov/arcgis/rest/services/wbd/MapServer/4
 - Used 2026-12-08 to compare NLDI basin areas against HUC8 areas.
+
+### Water Rights field definitions (codebook)
+- https://waterrights.utah.gov/gisinfo/wrpod.htm, page revised 2026-03-24. Read 2026-12-08.
+- Defines SUMMARY_ST (A Approved, P Perfected, T Terminated, U Unapproved), USES (D, I, M, S, P, X), TYPE and STATUS codes.
+
+### Consumer Confidence Reports
+- Lehi City 2025 Drinking Water Quality Report (2024 data): https://www.lehi-ut.gov/media/yvyjg0mv/2025-lehi-water-quality-report.pdf. Downloaded 2026-12-08.
+- Park City: not obtained. parkcity.gov returns HTTP 403 to automated requests (2026-12-08). Needs a manual download.
