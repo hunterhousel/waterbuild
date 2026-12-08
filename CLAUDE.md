@@ -1,0 +1,83 @@
+# Upstream Utah
+
+A map-first information hub for people making construction and development decisions in Utah. It is built as independent **layers** on one shared map. Each layer ships on its own and is useful (and postable) by itself.
+
+Owner: Hunter. This is a nights-and-weekends project. Sessions are often short and far apart, so always read "Current status" below before starting, and update it before ending.
+
+## Vision
+
+Answer, for any place in Utah: where does the water come from, what is this parcel, can I build on it, what is being built nearby, and what will it cost to connect.
+
+- The **water layer** is the free, shareable front door (built for X and LinkedIn).
+- **Parcels and buildability** are the useful core for developers, brokers, GCs and lenders.
+- Long-term target user: someone deciding whether a site is worth pursuing, especially small bay flex industrial and commercial land.
+
+## Layers (build in this order)
+
+1. **Water**: service areas, sources (wells, springs, surface intakes), water rights, rivers and canals, snowpack. Hook: trace any address back to the snow that fills its tap.
+2. **Parcels**: statewide parcel records (size, value, use). Start with Utah County, then Summit and Wasatch.
+3. **Buildability**: zoning, sewer and power proximity, flood zones, slope. Answers "can I build here?"
+4. **Activity**: building permits and where construction is happening.
+5. **Costs**: impact fees and connection fees by city.
+
+Do not start a layer until the one before it is shipped and deployed. "Shipped" means live on the deploy URL with a methods note.
+
+## Data sources
+
+Find the current endpoints for each source, then record the exact URL, the date pulled and any license notes in `data/SOURCES.md`. Never invent an endpoint. If one can't be reached, stop and say so.
+
+| Layer | Source | Notes |
+|---|---|---|
+| Water | UGRC Culinary Water Service Areas | Address to water provider |
+| Water | Utah Division of Water Rights, points of diversion | Search by owner (e.g. "Lehi City") to find a city's wells and springs with flow and priority date. Exact drinking-water source locations are often withheld for security, so this is the workaround. |
+| Water | Utah Division of Drinking Water, plus each system's Consumer Confidence Report | Source mix and verification |
+| Water | USGS NHDPlus / NHD flowlines, NLDI | Rivers and upstream tracing |
+| Water | UGRC canals and aqueducts | Lets trace lines follow real conveyance |
+| Water | NRCS SNOTEL | Snowpack, daily |
+| Water | USGS stream gauges | Live flow, about every 15 minutes |
+| Water | Bureau of Reclamation, Utah Division of Water Resources | Reservoir storage |
+| Parcels | UGRC statewide parcels (LIR) | Owner names may be missing in some counties |
+| Buildability | City zoning maps, FEMA flood maps | No statewide zoning layer exists, so zoning is gathered city by city |
+| Activity | Kem C. Gardner Policy Institute permit data | Check terms of use |
+
+## Stack
+
+- Frontend: Vite + vanilla TypeScript (or Next.js if routing gets real), MapLibre GL, deck.gl for animated lines.
+- Data: Python scripts in `/data/scripts`, output to static GeoJSON or PMTiles in `/public/data`. Prefer static files over a backend.
+- Live data: a scheduled job (GitHub Actions or a Cloudflare Worker cron) that writes small JSON snapshots. The browser never calls government APIs directly.
+- Deploy: Vercel or Cloudflare Pages, deployed on every push to main.
+- Starting point: `prototype/upstream.html` is the first visual prototype (Natural Earth rivers, hand-placed Wasatch streams, sample sourcing). Port its look and interaction, not its data.
+
+## Design rules
+
+Reference: headwatts.rmcentush.com (the US power version that inspired this).
+
+1. **One headline number per view.** Like "38% coal." For water, something like "71% Uinta snowmelt" or "This water fell as snow about 14 months ago."
+2. **Lines follow real paths.** Trace along actual rivers, canals and pipelines. Never straight lines or decorative arcs in the shipped product.
+3. **Typical day, right now.** Show today against a normal day for this date when live data is thin.
+4. **Restraint.** Few colors, fine lines, lots of air. The map is the picture. Color by source type: snowmelt blue, reservoir teal, groundwater amber, imported project water violet.
+5. **Works on a phone.** Most people will open it from a social post.
+6. **Copy:** plain and short. No em dashes anywhere in user-facing text.
+
+## How to work
+
+- One job per session. Don't build several layers or features at once.
+- **Data before design.** After any data pull, stop and show record counts plus a sample before building on it.
+- Check facts against primary sources (CCRs, district reports). Water professionals will scrutinize this, so accuracy beats coverage.
+- Label anything estimated or simplified, both in the UI and in the methods page.
+- Keep a `METHODS.md` that becomes the public "How this works" page.
+- Commit small, with clear messages.
+
+## Current status
+
+_Update this section at the end of every session._
+
+- 2026-12-08: Project defined. Prototype exists (`prototype/upstream.html`). Next step: water layer data pipeline for Lehi City and Park City only (water rights owned by each, service area polygons, NHD flowlines for the Provo and Weber basins). Show counts and samples before any frontend work.
+
+## Ideas parking lot
+
+- Water travel time ("your water fell as snow X months ago")
+- Great Salt Lake impact framing for launch
+- Water rights for sale near a parcel
+- Water demand estimate by building type (for buildability)
+- Launch window: around April 1 (peak snowpack, runoff news cycle)
