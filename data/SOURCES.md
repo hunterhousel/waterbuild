@@ -55,3 +55,12 @@ Every endpoint below was reached and queried on the date shown. Nothing here is 
 - USGS NHD flowlines and waterbodies: https://hydro.nationalmap.gov/arcgis/rest/services/nhd/MapServer layers 6 and 12 (Dry Creek; Weber River and Rockport Lake, for the reservoir inlet).
 - Mountain Regional Water, Signal Hill treatment plant: https://www.mtnregionalwaterutah.gov/the-signal-hill-water-treatment-plant-project (pumping from near the Rockport inlet; seen in search results).
 - USGS Open-File Report 96-494, Snyderville Basin and Park City water resources: https://pubs.usgs.gov/of/1996/0494/report.pdf (Middle School Well in section 4, T2S R4E; seen in a search result only, report not read in full).
+
+### CUWCD water to Lehi (conveyance research, 2026-12-08)
+Full path and per-leg confidence in `data/CONVEYANCE_CUWCD_LEHI.md`.
+- EPA SDWIS facilities for UTAH25112 (Central Utah WCD - Utah Valley): https://data.epa.gov/efservice/WATER_SYSTEM_FACILITY/PWSID/UTAH25112/JSON. Saved `data/sdwis/wsf_UTAH25112.json`.
+- Alpine Aqueduct Reach 1 Final EA (Nov 2022): https://www.doi.gov/sites/default/files/final-ea-aa-1-508.pdf. Public domain (federal).
+- DACRWTP CCR 2021: https://cuwcd-websitecontent.s3.amazonaws.com/resources/2022/DACRWTP_CCR_2021.pdf; CCR 2022: https://cuwcd-websitecontent.s3.amazonaws.com/resources/2023/UT25112+CCR+2022.pdf.
+- USBR Bonneville Unit: https://www.usbr.gov/projects/index.php?id=489. Public domain (federal).
+- Interior CUPCAO Diamond Fork System: https://www.doi.gov/cupcao/diamond-fork-system. Public domain (federal).
+- AA-1 Phase 1 resiliency report (2020): https://cuwcd-websitecontent.s3.amazonaws.com/projects/aa1/AA1_Phase1_Report_V2_02-26-2020_reduced.pdf. Context only.
