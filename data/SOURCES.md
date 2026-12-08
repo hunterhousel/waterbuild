@@ -48,3 +48,10 @@ Every endpoint below was reached and queried on the date shown. Nothing here is 
 - Endpoint: https://services.arcgis.com/ZzrwjTRez6FJiOq4/arcgis/rest/services/Utah_Well_Logs/FeatureServer/0
 - Queried 2026-12-08 to confirm owner and legal location for Well IDs (WIN) 2455, 25599 and 2002. Fields: WIN, WRCHEX, Owner, Location, Log_Type. No well names. Not saved.
 - Checked and not usable for matching: the Water Rights printout page (waterrights.utah.gov/asp_apps/wrprint) loads its data through internal page scripts; not scraped.
+
+### Public location clues for source zones (read 2026-12-08)
+- USGS place names via UGRC: https://services1.arcgis.com/99lidPhWCzftIe9K/arcgis/rest/services/UtahGNISPlaceNames/FeatureServer/0 ("Mitchells Hollow", "Lehi Airport (historical)", "Dry Creek Canyon").
+- UGRC Utah Roads: https://services1.arcgis.com/99lidPhWCzftIe9K/arcgis/rest/services/UtahRoads/FeatureServer/0 (500 W and 1200 E in the Lehi address system).
+- USGS NHD flowlines and waterbodies: https://hydro.nationalmap.gov/arcgis/rest/services/nhd/MapServer layers 6 and 12 (Dry Creek; Weber River and Rockport Lake, for the reservoir inlet).
+- Mountain Regional Water, Signal Hill treatment plant: https://www.mtnregionalwaterutah.gov/the-signal-hill-water-treatment-plant-project (pumping from near the Rockport inlet; seen in search results).
+- USGS Open-File Report 96-494, Snyderville Basin and Park City water resources: https://pubs.usgs.gov/of/1996/0494/report.pdf (Middle School Well in section 4, T2S R4E; seen in a search result only, report not read in full).

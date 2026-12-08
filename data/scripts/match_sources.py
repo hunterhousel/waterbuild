@@ -86,7 +86,7 @@ with open(ROOT / "data" / "sdwis" / "source_matches.csv", "w", newline="") as f:
     w = csv.DictWriter(f, list(rows[0].keys()))
     w.writeheader()
     w.writerows(rows)
-write_geojson("matched_sources.geojson", feats, {"built": today(), "note": "Only sources matched to a single site. Location = centroid of the water-right cluster. Unmatched sources are in data/sdwis/source_matches.csv with no coordinates."})
+write_geojson("../../../data/derived/matched_sources.geojson", feats, {"built": today(), "note": "Only sources matched to a single site. Location = centroid of the water-right cluster. Unmatched sources are in data/sdwis/source_matches.csv with no coordinates."})
 from collections import Counter
 for p in ("UTAH25015", "UTAH22011"):
     print(p, dict(Counter(m["level"] for m in MATCHES if m["pwsid"] == p and m["role"] == "primary")),
