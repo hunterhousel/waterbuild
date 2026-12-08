@@ -36,4 +36,10 @@ Every endpoint below was reached and queried on the date shown. Nothing here is 
 
 ### Consumer Confidence Reports
 - Lehi City 2025 Drinking Water Quality Report (2024 data): https://www.lehi-ut.gov/media/yvyjg0mv/2025-lehi-water-quality-report.pdf. Downloaded 2026-12-08.
-- Park City: not obtained. parkcity.gov returns HTTP 403 to automated requests (2026-12-08). Needs a manual download.
+- Park City 2026 Water Quality Report (2025 data), file "26_PCMC_WaterReport_Digital-updated_6-23-26.pdf". parkcity.gov blocks automated downloads, so Hunter downloaded it by hand; saved as `data/ccr/park-city-2026-water-report.pdf` (2026-12-08).
+
+### EPA SDWIS facilities (Envirofacts)
+- Endpoint: https://data.epa.gov/efservice/WATER_SYSTEM_FACILITY/PWSID/{PWSID}/JSON for UTAH25015 and UTAH22011.
+- Pulled: 2026-12-08. Script: `data/scripts/pull_sdwis.py`. Output: `data/sdwis/wsf_*.json`, `data/sdwis/sources.csv`.
+- License: US EPA, public domain. SDWIS federal data is reported by the state and can lag it.
+- The WATER_SYSTEM table was read once to confirm the system name; not saved, since it carries staff contact details.
